@@ -1,7 +1,7 @@
 {
   "name": "vulncase",
   "version": "0.1.0",
-  "description": "Gest\u00e3o de achados de seguran\u00e7a",
+  "description": "Gestão de achados de segurança",
   "scripts": {
     "start": "tsx watch src/index.ts",
     "build": "tsc",
@@ -16,7 +16,7 @@
     "migrate": "prisma migrate deploy"
   },
   "keywords": [],
-  "author": "Gilmar Couto J\u00fanior",
+  "author": "Gilmar Couto Júnior",
   "license": "ISC",
   "type": "module",
   "dependencies": {
