@@ -1,63 +1,67 @@
+import session from "express-session"
+import type { SessionData } from "express-session"
 
-import session from 'express-session';
-import type { SessionData } from 'express-session';
-import { prisma } from './prisma.js';
+import { prisma } from "./prisma.js"
 
-declare module 'express-session' {
+// Extensão dos dados de sessão utilizados pela aplicação
+declare module "express-session" {
   interface SessionData {
-    uid?: string;
-    csrf?: string;
+    uid?: string
+    csrf?: string
   }
 }
 
+// Armazenamento das sessões no banco de dados
 export class DatabaseStore extends session.Store {
-  get(
-    sid: string,
-    cb: (err: unknown, data?: SessionData | null) => void
-  ) {
+  // Recupera uma sessão existente e verifica sua validade
+  get(sid: string, cb: (err: unknown, data?: SessionData | null) => void) {
     prisma.session
-      .findUnique({ where: { id: sid } })
-      .then(row =>
+      .findUnique({
+        where: {
+          id: sid,
+        },
+      })
+      .then((row) =>
         cb(
           null,
-          row && row.expiresAt > new Date()
-            ? JSON.parse(row.data)
-            : null
-        )
+          row && row.expiresAt > new Date() ? JSON.parse(row.data) : null,
+        ),
       )
-      .catch(cb);
+      .catch(cb)
   }
 
-  set(
-    sid: string,
-    data: SessionData,
-    cb?: (err?: unknown) => void
-  ) {
+  // Cria ou atualiza uma sessão
+  set(sid: string, data: SessionData, cb?: (err?: unknown) => void) {
     const values = {
       data: JSON.stringify(data),
-      expiresAt: new Date(
-        data.cookie.expires || Date.now() + 3600000
-      ),
-      userId: data.uid || null
-    };
+      expiresAt: new Date(data.cookie.expires || Date.now() + 3600000),
+      userId: data.uid || null,
+    }
 
     prisma.session
       .upsert({
-        where: { id: sid },
-        create: { id: sid, ...values },
-        update: values
+        where: {
+          id: sid,
+        },
+        create: {
+          id: sid,
+          ...values,
+        },
+        update: values,
       })
       .then(() => cb?.())
-      .catch(e => cb?.(e));
+      .catch((error) => cb?.(error))
   }
 
-  destroy(
-    sid: string,
-    cb?: (err?: unknown) => void
-  ) {
+  // Exclui uma sessão existente
+  destroy(sid: string, cb?: (err?: unknown) => void) {
     prisma.session
-      .deleteMany({ where: { id: sid } })
+      .deleteMany({
+        where: {
+          id: sid,
+        },
+      })
       .then(() => cb?.())
-      .catch(e => cb?.(e));
+      .catch((error) => cb?.(error))
   }
 }
