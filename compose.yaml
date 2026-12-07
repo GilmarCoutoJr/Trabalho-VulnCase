@@ -1,0 +1,51 @@
+name: vulncase
+services:
+  db:
+    image: mysql:9.7
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?configure .env}
+      MYSQL_DATABASE: vulncase
+      MYSQL_USER: vulncase
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?configure .env}
+      MIGRATION_PASSWORD: ${MIGRATION_PASSWORD:?configure .env}
+    volumes:
+      - vulncase-data:/var/lib/mysql
+      - ./db-init.sh:/docker-entrypoint-initdb.d/01-privileges.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'mysql -h127.0.0.1 -uvulncase -p"$$MYSQL_PASSWORD" vulncase -e "SELECT 1"']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  migrate:
+    build:
+      context: .
+      target: migration
+    environment:
+      DATABASE_URL: mysql://vulncase_migrate:${MIGRATION_PASSWORD:?configure .env}@db:3306/vulncase
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    build:
+      context: .
+      target: production
+    environment:
+      NODE_ENV: development
+      PORT: 3333
+      SESSION_SECRET: ${SESSION_SECRET:?configure .env}
+      DATABASE_URL: mysql://vulncase:${MYSQL_PASSWORD:?configure .env}@db:3306/vulncase
+    ports:
+      - '127.0.0.1:${HOST_PORT:-3002}:3333'
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3333/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  vulncase-data:

@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client"
+  output = "../src/generated/prisma"
+  importFileExtension = "js"
+}
+datasource db {
+  provider = "mysql"
+}
+enum Severity {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+  INFO
+}
+enum Status {
+  OPEN
+  IN_PROGRESS
+  IN_REVIEW
+  RESOLVED
+}
+enum Role {
+  ADMIN
+  ANALYST
+  VIEWER
+}
+model User {
+  id String @id @default(uuid()) @db.Char(36)
+  name String @db.VarChar(100)
+  email String @unique @db.VarChar(254)
+  passwordHash String @db.VarChar(100)
+  members ProjectMember[]
+  findings Finding[]
+  sessions Session[]
+}
+model Project {
+  id String @id @default(uuid()) @db.Char(36)
+  name String @db.VarChar(200)
+  description String @db.Text
+  members ProjectMember[]
+  findings Finding[]
+  createdAt DateTime @default(now())
+}
+model ProjectMember {
+  projectId String @db.Char(36)
+  userId String @db.Char(36)
+  role Role
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([projectId,userId])
+}
+model Finding {
+  id String @id @default(uuid()) @db.Char(36)
+  projectId String @db.Char(36)
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  responsibleId String @db.Char(36)
+  responsible User @relation(fields: [responsibleId], references: [id])
+  title String @db.VarChar(200)
+  description String @db.Text
+  severity Severity
+  status Status @default(OPEN)
+  remediation String @db.Text
+  reference String @default("") @db.VarChar(200)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([projectId,severity])
+}
+model Session {
+  id String @id @db.VarChar(128)
+  data String @db.Text
+  expiresAt DateTime
+  userId String? @db.Char(36)
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([expiresAt])
+}

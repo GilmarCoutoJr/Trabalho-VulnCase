@@ -1,0 +1,25 @@
+# Logs
+logs/*
+!logs/.gitkeep
+*.log
+
+# Node.js dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Build folders
+dist/
+build/
+
+# Prisma generated files
+src/generated/
+
+# Windows metadata
+*:Zone.Identifier
+
+# Test coverage
+coverage/

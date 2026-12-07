@@ -1,0 +1,17 @@
+import express from 'express';
+import type { Request,Response,NextFunction } from 'express';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import session from 'express-session';
+import { getEnv } from './utils/getEnv.js';
+import { prisma } from './utils/prisma.js';
+import { DatabaseStore } from './utils/session.js';
+import { csrf,HttpError } from './middlewares/security.js';
+import router from './router/v1router.js';
+const env=getEnv();const secret=process.env.SESSION_SECRET;if(!secret||secret.length<32)throw new Error('SESSION_SECRET deve ter pelo menos 32 caracteres');
+const app=express();app.disable('x-powered-by');app.use(helmet({contentSecurityPolicy:{directives:{upgradeInsecureRequests:null}},...(env.NODE_ENV==='production'?{}:{strictTransportSecurity:false})}));app.use(morgan(':method :status :response-time ms'));app.use(express.json({limit:'64kb'}));
+app.get('/health',async(_req,res)=>{try{await prisma.$queryRaw`SELECT 1`;res.json({status:'ok'});}catch{res.status(503).json({status:'unavailable'});}});
+app.use('/v1',(_req,res,next)=>{res.set('Cache-Control','no-store');next();},session({name:'vulncase.sid',secret,store:new DatabaseStore(),resave:false,saveUninitialized:false,cookie:{httpOnly:true,secure:env.NODE_ENV==='production',sameSite:'strict',maxAge:3600000}}),csrf,router);
+app.use('/v1',(_req,res)=>res.status(404).json({error:'Rota não encontrada'}));app.use(express.static('frontend'));
+app.use((err:unknown,_req:Request,res:Response,_next:NextFunction)=>{if(err instanceof HttpError){res.status(err.status).json({error:err.message});return;}const e=err as {code?:string,status?:number};if(e.code==='P2002'){res.status(409).json({error:'Registro já existente'});return;}if(e.code==='P2025'){res.status(404).json({error:'Registro não encontrado'});return;}if(e.status===400||e.status===413){res.status(e.status).json({error:'Requisição inválida'});return;}console.error('Erro interno',e.code||'unknown');res.status(500).json({error:'Erro interno'});});
+setInterval(()=>{void prisma.session.deleteMany({where:{expiresAt:{lt:new Date()}}}).catch(()=>console.error('Falha na limpeza de sessões'));},600000).unref();app.listen(env.PORT,'0.0.0.0',()=>console.log(`VulnCase: ${env.PORT}`));
