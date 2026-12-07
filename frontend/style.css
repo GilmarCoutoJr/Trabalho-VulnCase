@@ -1,1 +1,215 @@
-*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#182638;font:15px system-ui,sans-serif}header{background:#172b40;color:white;padding:18px 5%;display:flex;align-items:center;gap:20px}header strong{font-size:24px}header button{margin-left:auto}main{max-width:1250px;margin:auto;padding:24px}section,aside{min-width:0}#auth{max-width:450px;margin:40px auto;background:white;padding:24px;border-radius:12px}.layout{display:grid;grid-template-columns:280px 1fr;gap:20px}.layout>aside,.layout>section{background:white;padding:20px;border-radius:12px}form{display:grid;gap:10px;margin:12px 0 24px}label{display:grid;gap:5px;font-weight:600}input,textarea,select,button{font:inherit;padding:9px;border:1px solid #b8c5d3;border-radius:6px}textarea{min-height:70px}button{background:#245c83;color:white;cursor:pointer;border:0}button:hover{background:#19415e}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e7a944}#projects{display:grid;gap:8px}.metrics,.pair{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.metrics{margin-bottom:20px}.metric,article{background:white;border:1px solid #d7e0e8;border-radius:8px;padding:15px}.metric strong{display:block;font-size:25px}article{margin:10px 0;overflow-wrap:anywhere}article p{white-space:pre-wrap}article button{margin-right:8px}#message{color:#a12929;min-height:20px}[hidden]{display:none!important}@media(max-width:720px){.layout{grid-template-columns:1fr}header span{display:none}}
+/* ==================================================
+   Configurações gerais
+   ================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f1f5f9;
+  color: #182638;
+  font:
+    15px system-ui,
+    sans-serif;
+}
+
+/* ==================================================
+   Cabeçalho
+   ================================================== */
+
+header {
+  background: #172b40;
+  color: white;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+header strong {
+  font-size: 24px;
+}
+
+header button {
+  margin-left: auto;
+}
+
+/* ==================================================
+   Estrutura principal
+   ================================================== */
+
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 24px;
+}
+
+section,
+aside {
+  min-width: 0;
+}
+
+/* ==================================================
+   Área de autenticação
+   ================================================== */
+
+#auth {
+  max-width: 450px;
+  margin: 40px auto;
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+/* ==================================================
+   Layout da área autenticada
+   ================================================== */
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+}
+
+.layout > aside,
+.layout > section {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+/* ==================================================
+   Formulários
+   ================================================== */
+
+form {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 24px;
+}
+
+label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  padding: 9px;
+  border: 1px solid #b8c5d3;
+  border-radius: 6px;
+}
+
+textarea {
+  min-height: 70px;
+}
+
+/* ==================================================
+   Botões e estados de interação
+   ================================================== */
+
+button {
+  background: #245c83;
+  color: white;
+  cursor: pointer;
+  border: 0;
+}
+
+button:hover {
+  background: #19415e;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #e7a944;
+}
+
+/* ==================================================
+   Lista de projetos
+   ================================================== */
+
+#projects {
+  display: grid;
+  gap: 8px;
+}
+
+/* ==================================================
+   Indicadores e agrupamento de elementos
+   ================================================== */
+
+.metrics,
+.pair {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.metrics {
+  margin-bottom: 20px;
+}
+
+.metric,
+article {
+  background: white;
+  border: 1px solid #d7e0e8;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.metric strong {
+  display: block;
+  font-size: 25px;
+}
+
+/* ==================================================
+   Cartões de achados
+   ================================================== */
+
+article {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+article p {
+  white-space: pre-wrap;
+}
+
+article button {
+  margin-right: 8px;
+}
+
+/* ==================================================
+   Mensagens e visibilidade
+   ================================================== */
+
+#message {
+  color: #a12929;
+  min-height: 20px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==================================================
+   Responsividade
+   ================================================== */
+
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  header span {
+    display: none;
+  }
+}
