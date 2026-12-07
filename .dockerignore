@@ -1,5 +1,14 @@
+# Credenciais e variáveis de ambiente
 .env
+
+# Controle de versão
 .git
+
+# Dependências do Node.js
 node_modules
+
+# Arquivos de compilação
 dist
+
+# Arquivos gerados pelo Prisma
 src/generated
