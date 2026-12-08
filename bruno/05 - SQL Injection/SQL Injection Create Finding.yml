@@ -1,0 +1,28 @@
+info:
+  name: SQL Injection Create Finding
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/projects/{{projectId}}/findings"
+  body:
+    type: json
+    data: |-
+      {
+          "title": "Teste SQL Injection ' OR '1'='1",
+          "description": "Achado criado para testar o tratamento de entradas contendo sintaxe SQL.",
+          "severity": "HIGH",
+          "status": "OPEN",
+          "responsibleId": "{{ownerId}}",
+          "remediation": "Utilizar consultas parametrizadas.",
+          "reference": "CWE-89"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

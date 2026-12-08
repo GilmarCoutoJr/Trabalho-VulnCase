@@ -1,0 +1,28 @@
+info:
+  name: Create Finding Invalid Responsible ID
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/projects/{{projectId}}/findings"
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Teste de responsável inválido",
+        "description": "Validação do identificador do responsável.",
+        "severity": "HIGH",
+        "status": "OPEN",
+        "responsibleId": "id-invalido-123",
+        "remediation": "Validar o formato do identificador.",
+        "reference": "CWE-20"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

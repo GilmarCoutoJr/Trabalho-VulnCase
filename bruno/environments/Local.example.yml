@@ -1,0 +1,36 @@
+name: Local.example
+variables:
+  - name: baseUrl
+    value: http://localhost:3002
+  - name: projectId
+    value: ""
+  - name: findingId
+    value: ""
+  - name: ownerEmail
+    value: analista@vulncase.test
+  - name: ownerId
+    value: ""
+  - name: analystEmail
+    value: analista2@vulncase.test
+  - name: analystId
+    value: ""
+  - name: viewerEmail
+    value: visualizador@vulncase.test
+  - name: foreignProjectId
+    value: ""
+  - name: foreignFindingId
+    value: ""
+  - name: sqlTestFindingId
+    value: ""
+  - name: xssTestFindingId
+    value: ""
+  - secret: true
+    name: csrfToken
+  - secret: true
+    name: ownerPassword
+  - secret: true
+    name: analystPassword
+  - secret: true
+    name: viewerPassword
+  - secret: true
+    name: oldCsrfToken

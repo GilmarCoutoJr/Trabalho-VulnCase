@@ -1,0 +1,28 @@
+info:
+  name: Analyst Create Finding
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/projects/{{projectId}}/findings"
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Broken Access Control - Teste RBAC",
+        "description": "Achado criado para validar as permissões do perfil ANALYST.",
+        "severity": "HIGH",
+        "status": "OPEN",
+        "responsibleId": "{{analystId}}",
+        "remediation": "Implementar verificações de autorização no backend.",
+        "reference": "CWE-862"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

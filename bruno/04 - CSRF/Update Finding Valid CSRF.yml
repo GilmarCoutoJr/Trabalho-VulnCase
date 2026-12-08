@@ -1,0 +1,33 @@
+info:
+  name: Update Finding Valid CSRF
+  type: http
+  seq: 3
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/findings/{{findingId}}"
+  headers:
+    - name: x-csrf-token
+      value: "{{csrfToken}}"
+  body:
+    type: json
+    data: |-
+      {
+        "status": "RESOLVED"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status === 200) {
+            bru.setEnvVar("oldCsrfToken", bru.getEnvVar("csrfToken"));
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

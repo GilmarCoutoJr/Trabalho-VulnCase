@@ -1,0 +1,13 @@
+info:
+  name: 04 - CSRF
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    Quando chegar nestes testes, é preciso desabilitar o header herdado do token CSRF.\
+    Após a execução destes testes, reative nas configurações da coleção.
+  type: text/markdown

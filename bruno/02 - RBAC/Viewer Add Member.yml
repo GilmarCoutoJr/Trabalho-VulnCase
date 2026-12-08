@@ -1,0 +1,23 @@
+info:
+  name: Viewer Add Member
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/projects/{{projectId}}/members"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "{{analystEmail}}",
+        "role": "ANALYST"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

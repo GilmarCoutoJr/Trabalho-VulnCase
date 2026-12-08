@@ -1,0 +1,24 @@
+info:
+  name: XSS HTML Injection
+  type: http
+  seq: 3
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/findings/{{xssTestFindingId}}"
+  body:
+    type: json
+    data: |-
+      {
+          "title": "Teste HTML Injection",
+          "description": "<h1>HTML INJETADO</h1><b>Texto em negrito</b>",
+          "remediation": "<i>Teste de renderização HTML</i>"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

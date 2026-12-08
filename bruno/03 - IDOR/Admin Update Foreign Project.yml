@@ -1,0 +1,22 @@
+info:
+  name: Admin Update Foreign Project
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/projects/{{foreignProjectId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Projeto alterado indevidamente"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

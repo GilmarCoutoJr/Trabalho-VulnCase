@@ -1,0 +1,25 @@
+info:
+  name: Update Finding Old CSRF
+  type: http
+  seq: 6
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/findings/{{findingId}}"
+  headers:
+    - name: x-csrf-token
+      value: "{{oldCsrfToken}}"
+  body:
+    type: json
+    data: |-
+      {
+        "status": "IN_PROGRESS"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

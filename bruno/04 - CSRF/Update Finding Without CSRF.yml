@@ -1,0 +1,22 @@
+info:
+  name: Update Finding Without CSRF
+  type: http
+  seq: 1
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/findings/{{findingId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "status": "RESOLVED"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

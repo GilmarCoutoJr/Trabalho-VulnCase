@@ -1,0 +1,22 @@
+info:
+  name: Update Finding Empty Title
+  type: http
+  seq: 7
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/findings/{{findingId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "title": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

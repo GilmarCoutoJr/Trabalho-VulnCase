@@ -1,0 +1,22 @@
+info:
+  name: Update Finding Invalid Status
+  type: http
+  seq: 5
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/findings/{{findingId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "status": "INVALID_STATUS"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

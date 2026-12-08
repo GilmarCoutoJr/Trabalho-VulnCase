@@ -1,0 +1,28 @@
+info:
+  name: Login Invalid Email
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/auth/login"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: x-csrf-token
+      value: "{{csrfToken}}"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "inexistente@vulncase.test",
+        "password": "{{ownerPassword}}"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

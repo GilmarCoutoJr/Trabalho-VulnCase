@@ -1,0 +1,22 @@
+info:
+  name: XSS Update Finding Event Handler
+  type: http
+  seq: 2
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/findings/{{xssTestFindingId}}"
+  body:
+    type: json
+    data: |-
+      {
+          "description": "<img src=x onerror=\"alert('XSS-02')\">"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

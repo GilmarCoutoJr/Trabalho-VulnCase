@@ -1,0 +1,12 @@
+# Secrets
+.env*
+
+# Local environment
+/environments/Local.yml
+
+# Dependencies
+node_modules
+
+# OS files
+.DS_Store
+Thumbs.db

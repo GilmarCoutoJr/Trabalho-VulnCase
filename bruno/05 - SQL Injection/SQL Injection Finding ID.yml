@@ -1,0 +1,22 @@
+info:
+  name: SQL Injection Finding ID
+  type: http
+  seq: 6
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/findings/1%27%20OR%20%271%27%3D%271"
+  body:
+    type: json
+    data: |-
+      {
+          "status": "IN_PROGRESS"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

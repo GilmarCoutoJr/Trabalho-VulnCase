@@ -1,0 +1,22 @@
+info:
+  name: Create Project Missing Name
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/projects"
+  body:
+    type: json
+    data: |-
+      {
+        "description": "Projeto sem o campo obrigatório name."
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

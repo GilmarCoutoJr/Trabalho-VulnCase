@@ -1,0 +1,28 @@
+info:
+  name: Admin Create Foreign Finding
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/projects/{{foreignProjectId}}/findings"
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Teste IDOR - Criação indevida",
+        "description": "Tentativa de criação de um achado em um projeto sem autorização.",
+        "severity": "HIGH",
+        "status": "OPEN",
+        "responsibleId": "{{ownerId}}",
+        "remediation": "Validar a associação do usuário ao projeto.",
+        "reference": "CWE-639"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
