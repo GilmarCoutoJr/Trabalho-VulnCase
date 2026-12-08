@@ -678,6 +678,9 @@ Foram realizadas as seguintes verificações:
 - Formatação com Prettier.
 - Testes automatizados.
 - Testes manuais através do Bruno e do navegador.
+- Auditoria de dependências.
+- Reconstrução das imagens Docker.
+- Testes de regressão dos mecanismos de segurança.
 
 ### 11.2. Testes automatizados
 
@@ -685,13 +688,13 @@ Os testes unitários estão localizados em:
 
 `tests/security.test.ts`
 
-| Teste                              | Resultado |
-| ---------------------------------- | --------- |
-| Rejeição de Mass Assignment        | Aprovado  |
-| Rejeição de severidade inválida    | Aprovado  |
-| Rejeição de identificador inválido | Aprovado  |
-| Preservação textual de evidências  | Aprovado  |
-| Validação de atualizações parciais | Aprovado  |
+| Teste                                               | Resultado |
+| --------------------------------------------------- | --------- |
+| Rejeição de campos não permitidos (Mass Assignment) | Aprovado  |
+| Rejeição de opção inválida pelo validador           | Aprovado  |
+| Rejeição de identificador inválido                  | Aprovado  |
+| Preservação textual de evidências                   | Aprovado  |
+| Validação de atualizações parciais                  | Aprovado  |
 
 Resultado: 5 testes aprovados e nenhuma falha.
 
@@ -703,19 +706,43 @@ ou uma avaliação completa dos mecanismos de segurança.
 ### 11.3. Testes manuais de segurança
 
 Foram realizadas nove etapas de testes manuais
-na versão funcional da aplicação.
+na versão inicial funcional da aplicação.
 
-| Etapa | Mecanismo        | Resultado observado    |
-| ----- | ---------------- | ---------------------- |
-| 01    | Authentication   | Comportamento esperado |
-| 02    | RBAC             | Comportamento esperado |
-| 03    | IDOR             | Comportamento esperado |
-| 04    | CSRF             | Comportamento esperado |
-| 05    | SQL Injection    | Comportamento esperado |
-| 06    | XSS              | Comportamento esperado |
-| 07    | Input Validation | Comportamento esperado |
-| 08    | Rate Limiting    | Comportamento esperado |
-| 09    | Session Security | Comportamento esperado |
+Após a revisão de legibilidade, a atualização das dependências
+e a reconstrução das imagens Docker, foram realizados testes
+de regressão dos mecanismos de segurança.
+
+| Etapa | Mecanismo        | Teste inicial | Regressão |
+| ----- | ---------------- | ------------- | --------- |
+| 01    | Authentication   | Aprovado      | Aprovado  |
+| 02    | RBAC             | Aprovado      | Aprovado  |
+| 03    | IDOR             | Aprovado      | Aprovado  |
+| 04    | CSRF             | Aprovado      | Aprovado  |
+| 05    | SQL Injection    | Aprovado      | Aprovado  |
+| 06    | XSS              | Aprovado      | Aprovado  |
+| 07    | Input Validation | Aprovado      | Aprovado  |
+| 08    | Rate Limiting    | Aprovado      | Aprovado  |
+| 09    | Session Security | Aprovado      | Aprovado  |
+
+Entre os comportamentos verificados estão:
+
+- Autenticação com credenciais válidas.
+- Rejeição de credenciais inválidas.
+- Bloqueio de acesso a recursos protegidos sem autenticação.
+- Restrição de operações conforme os papéis dos usuários.
+- Bloqueio de acesso indevido a projetos de terceiros.
+- Rejeição de requisições com tokens CSRF ausentes ou inválidos.
+- Rejeição das tentativas de autenticação utilizando SQL Injection.
+- Tratamento textual de conteúdos HTML utilizados nos testes de XSS.
+- Rejeição de entradas inválidas.
+- Bloqueio temporário após o limite de tentativas de autenticação.
+- Restabelecimento do acesso após o período de bloqueio.
+- Verificação dos atributos de segurança dos cookies.
+- Bloqueio de acesso após o encerramento da sessão.
+- Emissão de um novo identificador de sessão após novo login.
+
+Os registros anteriormente armazenados no banco de dados
+permaneceram disponíveis após a reconstrução da aplicação.
 
 Os resultados referem-se aos cenários efetivamente
 executados durante os testes.
@@ -723,8 +750,9 @@ executados durante os testes.
 A aprovação desses cenários não garante a ausência
 de outras vulnerabilidades.
 
-A repetição dos testes funcionais e de segurança após
-a reconstrução da versão refatorada permanece pendente.
+Testes funcionais adicionais e uma regressão completa
+da interface não foram realizados nesta etapa final,
+considerando o escopo acadêmico do projeto.
 
 ### 11.4. Verificações locais
 
@@ -735,7 +763,7 @@ com as dependências já definidas no lockfile:
 npm ci --include=dev
 ```
 
-Para gerar o Prisma Client:
+Para gerar o Prisma Client, com o ambiente devidamente configurado:
 
 ```bash
 npm run generate
@@ -778,30 +806,83 @@ através do npm audit.
 
 Na auditoria realizada durante o desenvolvimento,
 foram identificados cinco registros de vulnerabilidades
-na árvore de dependências:
+na árvore de dependências.
 
-| Severidade | Quantidade |
-| ---------- | ---------- |
-| Baixa      | 1          |
-| Alta       | 3          |
-| Crítica    | 1          |
+Foi realizada uma atualização não forçada das dependências
+através do comando npm audit fix.
 
-As dependências relacionadas aos registros incluem:
+### 12.1. Resultados da auditoria
 
-- cross-spawn.
-- effect.
-- minimatch.
+| Severidade | Antes da correção | Após a correção |
+| ---------- | ----------------- | --------------- |
+| Baixa      | 1                 | 0               |
+| Moderada   | 0                 | 0               |
+| Alta       | 3                 | 3               |
+| Crítica    | 1                 | 0               |
+| Total      | 5                 | 3               |
 
-A existência desses registros não comprova, por si só,
-a possibilidade de exploração no ambiente do VulnCase.
+### 12.2. Dependências corrigidas
 
-A avaliação de aplicabilidade e a correção das dependências
-permanecem pendentes.
+| Dependência | Versão anterior | Versão atual |
+| ----------- | --------------- | ------------ |
+| cross-spawn | 7.1.0           | 7.1.2        |
+| minimatch   | 11.0.9          | 11.0.11      |
 
-Não foram aplicadas atualizações forçadas de dependências.
+As atualizações foram registradas no arquivo package-lock.json.
 
-O resultado do npm audit pode variar conforme a atualização
-da base de avisos de segurança.
+Após as correções, foram realizadas verificações de tipagem,
+análise estática, testes automatizados e compilação.
+
+### 12.3. Riscos residuais
+
+Os três registros restantes de severidade alta estão
+relacionados à mesma vulnerabilidade na biblioteca effect,
+presente na cadeia de dependências do Prisma:
+
+```text
+prisma
+└── @prisma/config
+    └── effect
+```
+
+A vulnerabilidade está associada à possibilidade de
+negação de serviço por expressões regulares (ReDoS).
+
+A auditoria também apresentou esses registros ao considerar
+apenas as dependências de produção.
+
+Durante a avaliação realizada, não foi identificada
+uma atualização compatível imediata para solucionar
+esses registros sem alterações potencialmente incompatíveis.
+
+Optou-se por preservar a versão funcional do Prisma,
+evitando atualizações forçadas ou substituições de
+dependências sem validação de compatibilidade.
+
+O risco residual foi mantido temporariamente,
+considerando o ambiente local e acadêmico da aplicação.
+
+A possibilidade de exploração no contexto específico
+do VulnCase não foi determinada.
+
+A correção definitiva permanece como uma atividade futura.
+
+### 12.4. Reprodução da auditoria
+
+Para analisar a árvore de dependências:
+
+```bash
+npm audit
+```
+
+Para analisar as dependências de produção:
+
+```bash
+npm audit --omit=dev
+```
+
+Os resultados do npm audit podem variar conforme
+a atualização da base de avisos de segurança.
 
 ## 13. Limitações conhecidas
 
@@ -824,19 +905,29 @@ Entre suas limitações estão:
 - Referências OWASP, CWE e CVE como texto livre.
 - Ausência de regras de transição entre status.
 - Rate Limiting restrito a um processo.
+- Execução local utilizando HTTP.
+- Ausência do atributo Secure nos cookies do ambiente HTTP local.
 - Cobertura automatizada limitada.
+- Ausência de testes específicos de expiração de sessões.
+- Ausência de testes específicos de reutilização de cookies invalidados.
+- Ausência de uma regressão funcional completa após a refatoração.
+- Existência de registros residuais de vulnerabilidades nas dependências.
 - Ausência de pipeline de integração contínua.
-- Ausência de avaliação formal com SAST, DAST e IAST.
+- Ausência de avaliação formal com ferramentas SAST, DAST e IAST.
 
 Os relatórios JSON podem conter informações sensíveis
 e devem ser armazenados e compartilhados adequadamente.
 
+A aplicação foi desenvolvida para execução em ambiente
+controlado, não sendo recomendada sua exposição pública
+sem uma avaliação adicional de segurança.
+
 ## 14. Melhorias futuras
 
+- Corrigir as vulnerabilidades residuais das dependências.
 - Ampliar a cobertura de testes automatizados.
 - Implementar testes de integração da API.
 - Implementar testes automatizados da interface.
-- Avaliar e corrigir dependências vulneráveis.
 - Avaliar as dívidas técnicas identificadas.
 - Aprimorar o gerenciamento de sessões.
 - Aprimorar o gerenciamento de membros.
@@ -854,7 +945,8 @@ e as restrições do projeto acadêmico.
 
 O Git é utilizado para o controle de versões do projeto.
 
-A versão inicial funcional foi preservada na branch `main`.
+A versão inicial funcional foi registrada na branch main
+através de um commit de referência.
 
 A revisão de legibilidade foi desenvolvida na branch:
 
@@ -874,16 +966,33 @@ agrupados por responsabilidade:
 9. Frontend.
 10. Testes automatizados.
 11. Documentação.
+12. Correção de dependências vulneráveis.
 
-Durante a revisão, foram preservadas as funcionalidades
-existentes e registradas oportunidades de melhoria
+A revisão de legibilidade teve como objetivo melhorar
+a organização e a compreensão do código-fonte,
+sem introduzir novas funcionalidades.
+
+Foram identificadas oportunidades de melhoria
 para avaliação posterior.
+
+Após a revisão, foram realizadas as seguintes atividades:
+
+- Validação da tipagem TypeScript.
+- Análise estática com ESLint.
+- Execução dos testes automatizados.
+- Compilação da aplicação.
+- Auditoria e atualização de dependências.
+- Backup preventivo do banco de dados.
+- Reconstrução das imagens Docker.
+- Verificação dos serviços e da persistência dos dados.
+- Testes de regressão dos mecanismos de segurança.
+- Atualização da documentação.
 
 Os arquivos de dependências instaladas, segredos,
 artefatos de compilação e código gerado pelo Prisma
 não são versionados.
 
-O arquivo `package-lock.json` é mantido no repositório
+O arquivo package-lock.json é mantido no repositório
 para auxiliar na reprodução das instalações.
 
 ---
