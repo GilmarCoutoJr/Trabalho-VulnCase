@@ -16,7 +16,6 @@
     "migrate": "prisma migrate deploy"
   },
   "keywords": [],
-  "author": "Gilmar Couto Júnior",
   "license": "ISC",
   "type": "module",
   "dependencies": {

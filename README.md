@@ -1,5 +1,12 @@
 # VulnCase
 
+## Equipe
+
+**Gilmar Júnior** | **Pedro Santos** | **Michelly Crystiane** | **José Leandro**
+
+Projeto acadêmico desenvolvido para a disciplina de Cibersegurança
+do curso de Ciência da Computação.
+
 ## 1. Apresentação
 
 O VulnCase é uma aplicação web de gerenciamento de vulnerabilidades
